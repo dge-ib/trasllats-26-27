@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sol·licitud i Justificació Econòmica · Trasllats Clubs 2026/2027</title>
+  <style>
+/* ============================================================================
+   HOJA DE ESTILOS PRINCIPAL · CONVOCATORIA TRASLADOS CLUBS 2026/2027
+   Identidad cromática institucional del Govern de les Illes Balears (CAIB)
+   ============================================================================ */
+
+/* 1. VARIABLES DE COLOR CORPORATIVO Y ESTADOS DE VALIDACIÓN */
+:root {
+  --caib-navy: #003366;        /* Azul marino institucional principal */
+  --caib-blue: #004b87;        /* Azul corporativo secundario (degradados/hover) */
+  --caib-accent: #0066b3;      /* Azul de enfoque en campos y bordes activos */
+  --caib-light: #eef4fa;       /* Fondo azul muy tenue para paneles informativos */
+  --caib-gold: #c59b27;        /* Dorado institucional del escudo de las Illes Balears */
+  --bg-page: #f4f6f9;          /* Fondo gris claro general de la página */
+  --bg-card: #ffffff;          /* Fondo blanco puro de las tarjetas */
+  --border-color: #d0d7de;     /* Color estándar de bordes y separadores */
+  --text-main: #1f2328;        /* Color de texto principal de alto contraste */
+  --text-muted: #59636e;       /* Color de texto secundario y etiquetas */
+  --ok-bg: #dafbe1;            /* Fondo verde suave para estado válido */
+  --ok-text: #116329;          /* Texto verde oscuro para estado válido */
+  --warn-bg: #fff8c5;          /* Fondo amarillo suave para avisos */
+  --warn-text: #7d4e00;        /* Texto ámbar oscuro para avisos */
+  --err-bg: #ffebe9;           /* Fondo rojo suave para exclusiones o errores */
+  --err-text: #a40e26;         /* Texto rojo oscuro para exclusiones o errores */
+}
+
+/* 2. RESET BÁSICO Y TIPOGRAFÍA GLOBAL */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* 3. CABECERA INSTITUCIONAL CAIB Y LOGOTIPO */
+.header-caib {
+  background: linear-gradient(135deg, var(--caib-navy) 0%, var(--caib-blue) 100%);
+  color: #ffffff;
+  border-bottom: 4px solid var(--caib-gold);
+  padding: 16px 24px;
+}
+
+.header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Contenedor del logotipo (soporta tanto imagen externa como SVG de respaldo) */
+.logo-img {
+  max-height: 54px;
+  width: auto;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.logo-svg {
+  height: 52px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.header-titles h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.header-titles p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.badge-admin {
+  background-color: var(--caib-gold);
+  color: #111111;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 4. CONTENEDOR CENTRAL Y PESTAÑAS DE ADMINISTRACIÓN */
+.container {
+  max-width: 1360px;
+  margin: 20px auto;
+  padding: 0 16px 40px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.tab-btn {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--caib-navy);
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+  background: var(--caib-navy);
+  color: #ffffff;
+  border-color: var(--caib-navy);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* 5. TARJETAS DE CONTENIDO Y FORMULARIOS */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--caib-navy);
+  border-bottom: 1px solid #e8ecef;
+  padding-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #bfc7d0;
+  border-radius: 5px;
+  font-size: 13px;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--caib-accent);
+  box-shadow: 0 0 0 2px rgba(0, 102, 179, 0.15);
+}
+
+/* Banner dinámico que muestra los topes de PAX y reglas del equipo seleccionado */
+.rules-banner {
+  margin-top: 14px;
+  background-color: var(--caib-light);
+  border-left: 4px solid var(--caib-accent);
+  padding: 10px 14px;
+  border-radius: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+}
+
+.rules-banner span strong {
+  color: var(--caib-navy);
+}
+
+/* 6. INDICADORES ECONÓMICOS SUPERIORES (KPI CARDS) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--caib-blue);
+  border-radius: 7px;
+  padding: 12px 14px;
+}
+
+.kpi-card.total {
+  background: var(--caib-navy);
+  color: #ffffff;
+  border-top-color: var(--caib-gold);
+}
+
+.kpi-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.kpi-card.total .kpi-label {
+  color: #cbd8e6;
+}
+
+.kpi-value {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--caib-navy);
+}
+
+.kpi-card.total .kpi-value {
+  color: #ffffff;
+}
+
+.kpi-sub {
+  font-size: 11px;
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.kpi-card.total .kpi-sub {
+  color: #e2e8f0;
+}
+
+/* 7. TABLAS DE DESPLAZAMIENTOS, FACTURAS Y PRUEBAS */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+th {
+  background-color: #f0f4f8;
+  color: var(--caib-navy);
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 7px;
+  border-bottom: 2px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+td {
+  padding: 6px 6px;
+  border-bottom: 1px solid #e5e9ef;
+  vertical-align: middle;
+}
+
+tr:hover td {
+  background-color: #fafbfd;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.center {
+  text-align: center;
+}
+
+/* 8. ETIQUETAS DE ESTADO (PILLS), BOTONES Y BARRAS DE ACCIÓN */
+.pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+.pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+.pill-err { background: var(--err-bg); color: var(--err-text); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-primary { background: var(--caib-navy); color: #ffffff; }
+.btn-primary:hover { background: var(--caib-blue); }
+.btn-secondary { background: #ffffff; color: var(--caib-navy); border-color: #bfc7d0; }
+.btn-secondary:hover { background: #f3f6f9; }
+.btn-success { background: #1a7f37; color: #ffffff; }
+.btn-success:hover { background: #15692d; }
+.btn-danger { background: #ffffff; color: #cf222e; border-color: #f0b8bc; padding: 4px 8px; font-size: 12px; }
+.btn-danger:hover { background: #ffebe9; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.declaracio-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 14px;
+  margin-top: 10px;
+}
+
+.declaracio-box label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--caib-navy);
+}
+
+.alert-config {
+  background: var(--err-bg);
+  color: var(--err-text);
+  border: 1px solid #f5c2c7;
+  padding: 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+/* 9. REGLAS DE IMPRESIÓN PARA GENERAR EL PDF OFICIAL LISTO PARA FIRMA */
+.print-only {
+  display: none;
+}
+
+
+/* Elementos espejo que solo se muestran al imprimir para evitar recortes de inputs/selects */
+.print-text {
+  display: none;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 10mm 9mm;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+
+  /* Ocultar únicamente controles interactivos de edición y navegación */
+  .no-print, .tabs, .toolbar, .btn, .btn-danger, .print-hide {
+    display: none !important;
+  }
+
+  /* Mostrar bloques y textos exclusivos de impresión */
+  .print-only {
+    display: block !important;
+  }
+  .print-text {
+    display: inline-block !important;
+    white-space: normal !important;
+    word-break: break-word;
+    font-weight: 600;
+    color: #111111;
+  }
+  td .print-text, th .print-text {
+    font-weight: 500;
+  }
+
+  /* Mostrar también el estado de cada fila en el PDF para revisión de la comisión */
+  td.col-estat-print, th.col-estat-print {
+    display: table-cell !important;
+  }
+
+  .container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header-caib {
+    background: #003366 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+  .header-titles h1 { font-size: 14px; }
+  .header-titles p { font-size: 10.5px; }
+  .logo-svg { height: 38px; }
+  .logo-img { max-height: 40px; }
+
+  /* Permitir que tarjetas con tablas largas fluyan entre páginas sin cortarse */
+  .card {
+    box-shadow: none;
+    border: 1px solid #999999;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+  .card.keep-together {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .card-title {
+    font-size: 12px;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Datos del club en 4 columnas compactas en horizontal */
+  .grid-form {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px 10px;
+  }
+  .field label {
+    font-size: 9px;
+    margin-bottom: 1px;
+  }
+
+  .rules-banner {
+    margin-top: 6px;
+    padding: 5px 8px;
+    gap: 12px;
+    font-size: 9.5px;
+    background-color: #eef4fa !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* KPIs en una sola fila de 5 columnas */
+  .kpi-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .kpi-card {
+    padding: 6px 8px;
+  }
+  .kpi-label { font-size: 8.5px; }
+  .kpi-value { font-size: 13px; margin-top: 2px; }
+  .kpi-sub { font-size: 8.5px; }
+  .kpi-card.total {
+    background: #003366 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Eliminar cualquier scroll horizontal para que las tablas ocupen el 100% del ancho A4 apaisado */
+  .table-wrap {
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  table {
+    width: 100% !important;
+    table-layout: auto;
+    font-size: 8.5px;
+    border-collapse: collapse;
+  }
+  thead {
+    display: table-header-group; /* Repite cabeceras si hay salto de página */
+  }
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  th {
+    padding: 4px 3px;
+    font-size: 8px;
+    white-space: normal;
+    line-height: 1.15;
+    background-color: #e9eff5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  td {
+    padding: 3.5px 3px;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+
+  .pill {
+    font-size: 7.5px;
+    padding: 1px 4px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .declaracio-box {
+    padding: 8px 10px;
+    font-size: 9.5px;
+  }
+}
+</style>
+  <!-- Carga externa de parámetros oficiales (no editable por el solicitante) -->
+  <script src="config_2026_2027-v5.js"></script>
+</head>
+<body onload="inicialitzarApp()">
+  <!-- ======================================================================
+       CABECERA INSTITUCIONAL CAIB - DIRECCIÓ GENERAL D'ESPORTS
+       ====================================================================== -->
+  <header class="header-caib">
+    <div class="header-inner">
+      <div class="brand-box">
+        
+        <!-- Contenedor dinámico del logotipo: carga config.logoArchivo o muestra el SVG institucional por defecto -->
+        <div id="logoContainer">
+          <svg class="logo-svg" viewBox="0 0 260 64" xmlns="http://www.w3.org/2000/svg" aria-label="Govern de les Illes Balears - Direcció General d'Esports">
+            <rect x="2" y="6" width="44" height="52" rx="4" fill="#ffffff"/>
+            <rect x="7" y="10" width="4" height="44" fill="#c8102e"/>
+            <rect x="15" y="10" width="4" height="44" fill="#c8102e"/>
+            <rect x="23" y="10" width="4" height="44" fill="#c8102e"/>
+            <rect x="31" y="10" width="4" height="44" fill="#c8102e"/>
+            <rect x="7" y="10" width="34" height="44" fill="none" stroke="#c59b27" stroke-width="1.5"/>
+            <polygon points="7,10 18,10 41,43 41,54 30,54 7,21" fill="#5c2d91" opacity="0.92"/>
+            <text x="56" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-size="11" font-weight="bold">GOVERN ILLES BALEARS</text>
+            <line x1="56" y1="26" x2="254" y2="26" stroke="#c59b27" stroke-width="1.2"/>
+            <text x="56" y="40" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="10">Conselleria de Turisme, Cultura i Esports</text>
+            <text x="56" y="54" fill="#ffffff" font-family="Arial, sans-serif" font-size="11" font-weight="bold">Direcció General d'Esports</text>
+          </svg>
+        </div>
+
+        <div class="header-titles">
+          <h1>Informe Econòmic Justificatiu · Trasllats Competicions Nacionals i Campionats d'Europa 2026/2027</h1>
+          <p>Convocatòria d'ajuts als clubs esportius de les Illes Balears (BDNS 935640)</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       CONTENEDOR PRINCIPAL DEL FORMULARIO DE SOLICITUD
+       ====================================================================== -->
+  <main class="container">
+    
+<!-- Alerta visible únicamente si falta el archivo externo config_2026_2027-v5.js -->
+<div id="configError" class="alert-config" style="display:none;">
+  Error crític: No s'ha pogut carregar el fitxer de paràmetres <code>config_2026_2027-v5.js</code>. Assegura't que es troba al mateix directori que aquest fitxer HTML.
+</div>
+
+<!-- ========================================================================
+     SECCIÓN 1: DATOS IDENTIFICATIVOS DEL CLUB Y PARÁMETROS DE COMPETICIÓN
+     ======================================================================== -->
+<div class="card keep-together">
+  <h2 class="card-title">
+    <span>1. Dades del club esportiu i de la competició</span>
+    <span id="badgeTemporada" class="pill pill-ok">Temporada 2026/2027</span>
+  </h2>
+  <div class="grid-form">
+    <div class="field">
+      <label for="nomClub">Nom del club esportiu *</label>
+      <input type="text" id="nomClub" placeholder="Ex: Club Voleibol Manacor" oninput="recalcularTot()">
+    </div>
+    <div class="field">
+      <label for="nifClub">NIF del club *</label>
+      <input type="text" id="nifClub" placeholder="Ex: G07000000" oninput="recalcularTot()">
+    </div>
+    <div class="field">
+      <label for="nomEquip">Nom de l'equip *</label>
+      <input type="text" id="nomEquip" placeholder="Ex: Sènior Masculí A" oninput="recalcularTot()">
+    </div>
+    <div class="field">
+      <label for="illaOrigen">Illa d'origen del club *</label>
+      <select id="illaOrigen" onchange="recalcularTot()">
+        <option value="MALLORCA">MALLORCA</option>
+        <option value="MENORCA">MENORCA</option>
+        <option value="EIVISSA">EIVISSA</option>
+        <option value="FORMENTERA">FORMENTERA</option>
+      </select>
+    </div>
+    <div class="field" style="grid-column: span 2;">
+      <label for="esportCategoria">Esport, sexe i categoria nacional (Apartat 1.5) *</label>
+      <select id="esportCategoria" onchange="canviarEsportCategoria()"></select>
+    </div>
+    <div class="field">
+      <label for="tipusLliga">Tipus de competició *</label>
+      <select id="tipusLliga" onchange="canviarTipusLliga()">
+        <option value="LLIGA REGULAR">LLIGA REGULAR (Nacional)</option>
+        <option value="PLAY-OFF / COPA">PLAY-OFF D'ASCENS O COPA (Nacional)</option>
+        <option value="CAMPIONAT D'EUROPA">CAMPIONAT D'EUROPA</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="periodeJustificacio">Període de despeses i termini de presentació (Ap. 7.1.1)</label>
+      <select id="periodeJustificacio" onchange="canviarPeriode()">
+        <option value="P1">Despeses 01/08/2026 – 31/12/2026 (Presentació: 11/01/2027 – 29/01/2027)</option>
+        <option value="P2">Despeses 01/01/2027 – 31/07/2027 (Presentació: 1 mes des del darrer partit)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Panel informativo dinámico con los límites de PAX y reglas de la categoría elegida -->
+  <div class="rules-banner" id="rulesBanner">
+    <span><strong>PAX base (Taula 1):</strong> <span id="infoPaxBase">-</span></span>
+    <span><strong>Increment categoria (Ap. 12.3):</strong> <span id="infoPaxExtra">-</span></span>
+    <span><strong>PAX màx. desplaç./manut.:</strong> <span id="infoPaxMaxDesp">-</span></span>
+    <span><strong>PAX màx. entren./transp.terr.</strong> <span id="infoPaxMaxEntr">-</span></span>
+    <span><strong>Entrenaments:</strong> <span id="infoEntrEstat">-</span></span>
+  </div>
+</div>
+
+<!-- ========================================================================
+     SECCIÓN 2: RESUMEN ECONÓMICO EN TIEMPO REAL (4 LÍNEAS + TOTAL)
+     ======================================================================== -->
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">A.1 Desplaçaments (avió/vaixell/Eu)</div>
+    <div class="kpi-value" id="kpiDesp">0,00 €</div>
+    <div class="kpi-sub">Mòduls Taula 2 o cost Europa</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label" id="lblKpiTrans">A.2 Transport terrestre</div>
+    <div class="kpi-value" id="kpiTrans">0,00 €</div>
+    <div class="kpi-sub">Fora de l'illa d'origen (nacional)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">A.3 Manutenció / Allotj. Europa</div>
+    <div class="kpi-value" id="kpiManut">0,00 €</div>
+    <div class="kpi-sub" id="subManut">Mòduls manutenció o cost Europa</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label" id="lblKpiEntr">A.4 Entrenaments</div>
+    <div class="kpi-value" id="kpiEntr">0,00 €</div>
+    <div class="kpi-sub">Només lliga regular absoluta</div>
+  </div>
+  <div class="kpi-card total">
+    <div class="kpi-label">IMPORT TOTAL SOL·LICITAT</div>
+    <div class="kpi-value" id="kpiTotal">0,00 €</div>
+    <div class="kpi-sub">Suma de les 4 línies subvencionables</div>
+  </div>
+</div>
+
+<!-- ========================================================================
+     SECCIÓN 3: TABLA DINÁMICA DE JORNADAS Y DESPLAZAMIENTOS
+     ======================================================================== -->
+<div class="card">
+  <h2 class="card-title">
+    <span>2. Detall de jornades, partits i desplaçaments</span>
+    <button type="button" class="btn btn-primary no-print" onclick="afegirFilaDespesa()">+ Afegir jornada / desplaçament</button>
+  </h2>
+  <div class="table-wrap">
+    <table id="taulaDespeses">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>On és la competició *</th>
+          <th>Jornada / Prova</th>
+          <th>Data anada</th>
+          <th>Data tornada</th>
+          <th>Equip contrari / Destí *</th>
+          <th>Àmbit / Port-Aeroport destí *</th>
+          <th class="center">PAX acta *</th>
+          <th id="thExtraEuropa" style="display:none;">Dades Europa (Fora Espanya)</th>
+          <th>Núm. Factura</th>
+          <th class="num">PAX acc.</th>
+          <th class="num">Nits</th>
+          <th class="num">Desplaç.</th>
+          <th class="num">Transp.</th>
+          <th class="num">Manut.</th>
+          <th class="num">Entren.</th>
+          <th class="num">Subtotal</th>
+          <th class="no-print col-estat-print">Estat</th>
+          <th class="no-print"></th>
+        </tr>
+      </thead>
+      <tbody id="tbodyDespeses"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========================================================================
+     SECCIÓN 4: RELACIÓN DE FACTURAS JUSTIFICATIVAS (ALIMENTA EL DESPLEGABLE)
+     ======================================================================== -->
+<div class="card">
+  <h2 class="card-title">
+    <span>3. Relació de factures justificatives (Apartat 12.3.g i 12.4)</span>
+    <button type="button" class="btn btn-secondary no-print" onclick="afegirFilaFactura()">+ Afegir factura</button>
+  </h2>
+  <p style="font-size:12px; color:var(--text-muted); margin-top:-6px; margin-bottom:10px;">
+    Introdueix primer les factures aquí perquè apareguin al desplegable de selecció de cada desplaçament.
+  </p>
+  <div class="table-wrap">
+    <table id="taulaFactures">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Núm. factura *</th>
+          <th>Nom perceptor (companyia/agència/hotel) *</th>
+          <th>NIF/CIF perceptor</th>
+          <th>Data factura</th>
+          <th>Data pagament *</th>
+          <th class="num">Import (€) *</th>
+          <th>Observacions</th>
+          <th class="no-print"></th>
+        </tr>
+      </thead>
+      <tbody id="tbodyFactures"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="6" class="num"><strong>TOTAL FACTURES APORTADES:</strong></td>
+          <td class="num"><strong id="totalFactures">0,00 €</strong></td>
+          <td colspan="2"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<!-- ========================================================================
+     SECCIÓN 5: DECLARACIÓN RESPONSABLE Y EXPORTACIÓN A PDF / JSON / CSV
+     ======================================================================== -->
+<div class="card keep-together">
+  <h2 class="card-title">4. Declaració responsable i generació del document oficial</h2>
+  <div class="declaracio-box">
+    <label>
+      <input type="checkbox" id="checkPagades">
+      <span>Declar sota la meva responsabilitat que les despeses imputades en aquest informe econòmic corresponen a esportistes i tècnics que figuren a l'acta oficial, s'han efectuat dins el període subvencionable i han estat efectivament pagades mitjançant els mitjans admesos a l'apartat 12.3.b de la convocatòria.</span>
+    </label>
+  </div>
+
+  <div class="toolbar no-print" style="margin-top:16px; margin-bottom:0;">
+    <div class="toolbar-group">
+      <button type="button" class="btn btn-secondary" onclick="exportarEsborranyJSON()">Guardar esborrany (.json)</button>
+      <label class="btn btn-secondary" style="margin:0;">
+        Carregar esborrany (.json)
+        <input type="file" accept=".json" style="display:none;" onchange="importarEsborranyJSON(event)">
+      </label>
+      <button type="button" class="btn btn-secondary" onclick="exportarCSV()">Descarregar taula (.csv)</button>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" class="btn btn-success" onclick="generarPDFOficial()">Generar document PDF per signar</button>
+    </div>
+  </div>
+
+  <!-- Cajetín de firma electrónica visible únicamente al imprimir o guardar como PDF -->
+  <div class="print-only" style="margin-top: 24px; border-top: 1px solid #333; padding-top: 12px;">
+    <p><strong>Signatura electrònica del/de la representant legal del club esportiu:</strong></p>
+    <div style="height: 65px; border: 1px dashed #666; margin-top: 8px; padding: 6px; color: #555;">
+      Espai reservat per a la signatura electrònica (Seu Electrònica CAIB)
+    </div>
+  </div>
+</div>
+
+  </main>
+
+  <script>
+    
+/* ============================================================================
+   BLOQUE 1: ESTADO GLOBAL E INICIALIZACIÓN DE LA APLICACIÓN
+   ============================================================================ */
+
+// Arrays en memoria que almacenan las filas de desplazamientos y facturas
+let filesDespeses = [];
+let filesFactures = [];
+
+/**
+ * Inicializa la aplicación al cargar el DOM:
+ * 1. Verifica que el archivo externo config_2026_2027-v5.js se haya cargado.
+ * 2. Carga el logotipo institucional configurado (o mantiene el SVG de respaldo).
+ * 3. Rellena el desplegable de deportes y categorías agrupado.
+ * 4. Crea una fila inicial vacía en desplazamientos y facturas.
+ */
+function inicialitzarApp() {
+  if (typeof CONFIG_CONVOCATORIA === "undefined") {
+    document.getElementById("configError").style.display = "block";
+    return;
+  }
+
+  document.getElementById("badgeTemporada").textContent = "Temporada " + CONFIG_CONVOCATORIA.temporada;
+
+  // Actualitzar etiquetes d'imports dinàmicament des de config.js
+  if (CONFIG_CONVOCATORIA.moduls) {
+    const m = CONFIG_CONVOCATORIA.moduls;
+    const elTrans = document.getElementById("lblKpiTrans");
+    const elManut = document.getElementById("subManut");
+    const elEntr = document.getElementById("lblKpiEntr");
+    if (elTrans) elTrans.textContent = `A.2 Transport terrestre (${fmtEur(m.transportTerrestre)}/PAX)`;
+    if (elManut) elManut.textContent = `${fmtEur(m.manutencioSensePernocta)} / ${fmtEur(m.manutencioAmbPernocta)} o cost Europa`;
+    if (elEntr) elEntr.textContent = `A.4 Entrenaments (${fmtEur(m.entrenaments)}/PAX)`;
+  }
+  aplicarLogoConfigurado();
+
+  // Rellenar selector de deportes y categorías agrupado por INDIVIDUALS / COL·LECTIUS / JUVENILS
+  const selCat = document.getElementById("esportCategoria");
+  selCat.innerHTML = "";
+  const grups = {};
+  CONFIG_CONVOCATORIA.categories.forEach((item, idx) => {
+    if (!grups[item.grup]) grups[item.grup] = [];
+    grups[item.grup].push({ item, idx });
+  });
+
+  Object.keys(grups).forEach(grupNom => {
+    const optGroup = document.createElement("optgroup");
+    optGroup.label = grupNom;
+    grups[grupNom].forEach(({ item, idx }) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${item.nom} — ${item.categoria}`;
+      optGroup.appendChild(opt);
+    });
+    selCat.appendChild(optGroup);
+  });
+
+  // Actualitzar etiquetes dels períodes des de la configuració externa
+  if (CONFIG_CONVOCATORIA.periodes) {
+    const selPer = document.getElementById("periodeJustificacio");
+    if (selPer && selPer.options.length >= 2) {
+      if (CONFIG_CONVOCATORIA.periodes.P1) selPer.options[0].textContent = CONFIG_CONVOCATORIA.periodes.P1.etiqueta;
+      if (CONFIG_CONVOCATORIA.periodes.P2) selPer.options[1].textContent = CONFIG_CONVOCATORIA.periodes.P2.etiqueta;
+    }
+  }
+
+  actualitzarRestriccionsJuvenil();
+
+  // Inicializar tablas vacías sin filas por defecto
+  renderitzarTaulaFactures();
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
+ * Carga en la cabecera el archivo de imagen especificado en CONFIG_CONVOCATORIA.logoArchivo.
+ * Si el campo está vacío o la imagen no existe en el servidor, conserva el SVG por defecto.
+ */
+function aplicarLogoConfigurado() {
+  const rutaLogo = (CONFIG_CONVOCATORIA.logoArchivo || "").trim();
+  if (!rutaLogo) return;
+
+  const contenedor = document.getElementById("logoContainer");
+  const svgOriginal = contenedor.innerHTML;
+  const img = new Image();
+  img.className = "logo-img";
+  img.alt = "Direcció General d'Esports - Govern de les Illes Balears";
+  img.onload = function() {
+    contenedor.innerHTML = "";
+    contenedor.appendChild(img);
+  };
+  img.onerror = function() {
+    // Si el archivo no existe en el directorio, restaurar el logotipo vectorial
+    contenedor.innerHTML = svgOriginal;
+  };
+  img.src = rutaLogo;
+}
+
+/* ============================================================================
+   BLOQUE 2: REGLAS DE LA CONVOCATORIA Y MOTOR DE CÁLCULO ECONÓMICO
+   ============================================================================ */
+
+/**
+ * Obtiene las reglas vigentes según el deporte, categoría y tipo de competición:
+ * - PAX base de la Tabla 1 (con excepción de 44 PAX en Atletismo Div. Honor).
+ * - Incremento de técnicos por nivel (1.ª cat: +2 PAX; 2.ª cat: +1 PAX).
+ * - Derecho a entrenamientos (solo liga regular de categoría absoluta).
+ * @returns {Object} Objeto con los topes y flags de cálculo del equipo
+ */
+function obtenirReglesEquip() {
+  const idx = parseInt(document.getElementById("esportCategoria").value || "0", 10);
+  const catObj = CONFIG_CONVOCATORIA.categories[idx] || CONFIG_CONVOCATORIA.categories[0];
+  const tipusLliga = document.getElementById("tipusLliga").value;
+
+  const paxBase = catObj.paxOverride || CONFIG_CONVOCATORIA.paxBaseEsport[catObj.esport] || 0;
+  let paxExtra = 0;
+  if (!catObj.juvenil) {
+    if (catObj.nivell === 1) paxExtra = 2;      // Apartado 12.3.e: +2 técnicos en 1a categoría absoluta
+    else if (catObj.nivell === 2) paxExtra = 1; // Apartado 12.3.f: +1 técnico en 2a categoría absoluta
+  }
+
+  const paxMaxDesp = paxBase + paxExtra; // Solo aplica a avión/barco y manutención (Ap. 12.3.e-f)
+  const paxMaxEntr = paxBase;            // Transporte terrestre y entrenamientos usan solo el máximo base (Taula 1)
+  const teEntrenaments = (!catObj.juvenil && tipusLliga === "LLIGA REGULAR");
+  const potEuropa = (!catObj.juvenil && catObj.nivell === 1); // Apartado 1.4: solo máxima categoría absoluta
+
+  return {
+    catObj,
+    tipusLliga,
+    paxBase,
+    paxExtra,
+    paxMaxDesp,
+    paxMaxEntr,
+    teEntrenaments,
+    potEuropa
+  };
+}
+
+/**
+ * Calcula el número de pernoctaciones (noches) entre fecha de ida y fecha de vuelta.
+ * @param {string} dAnada Fecha en formato ISO YYYY-MM-DD
+ * @param {string} dTornada Fecha en formato ISO YYYY-MM-DD
+ * @returns {number} Número de noches enteras (>= 0)
+ */
+function calcularNits(dAnada, dTornada) {
+  if (!dAnada || !dTornada) return 0;
+  const t1 = new Date(dAnada + "T00:00:00");
+  const t2 = new Date(dTornada + "T00:00:00");
+  const diff = Math.round((t2 - t1) / (1000 * 60 * 60 * 24));
+  return diff > 0 ? diff : 0;
+}
+
+/**
+ * Devuelve las rutas/destinos disponibles en la Tabla 2 para la isla de origen.
+ * Formentera comparte tarifas aéreas y marítimas con Eivissa.
+ * @param {string} illaOrigen MALLORCA | MENORCA | EIVISSA | FORMENTERA
+ * @returns {Array<string>} Lista de destinos válidos
+ */
+function obtenirDestinsPerIlla(illaOrigen) {
+  const clauIlla = (illaOrigen === "FORMENTERA") ? "EIVISSA" : illaOrigen;
+  const tarifes = CONFIG_CONVOCATORIA.tarifesTransport[clauIlla] || {};
+  return Object.keys(tarifes);
+}
+
+/**
+ * Calcula los importes subvencionables de una fila individual aplicando todos
+ * los criterios y exclusiones de la convocatoria 2026/2027.
+ * @param {Object} fila Datos de la jornada/desplazamiento
+ * @param {Object} regles Reglas del equipo obtenidas con obtenirReglesEquip()
+ * @param {string} illaOrigen Isla de origen del club
+ * @returns {Object} Desglose de PAX aceptado, noches, importes por línea y estado
+ */
+function calcularFila(fila, regles, illaOrigen) {
+  const m = CONFIG_CONVOCATORIA.moduls;
+  const eu = CONFIG_CONVOCATORIA.europa;
+  const paxActa = Math.max(0, parseInt(fila.paxActa || "0", 10));
+  const paxAccDesp = Math.min(paxActa, regles.paxMaxDesp);
+  const paxAccEntr = Math.min(paxActa, regles.paxMaxEntr);
+
+  let nits = calcularNits(fila.dataAnada, fila.dataTornada);
+  let importDesp = 0;
+  let importTrans = 0;
+  let importManut = 0;
+  let importEntr = 0;
+  let estat = "OK";
+  let estatClass = "pill-ok";
+
+  // 0a. Exclusió expressa per a equips juvenils en play-off, copes o lligues internacionals (Apartat 4.3)
+  if (regles.catObj.juvenil && regles.tipusLliga !== "LLIGA REGULAR") {
+    return {
+      paxAccDesp: 0, paxAccEntr: 0, nits: 0,
+      importDesp: 0, importTrans: 0, importManut: 0, importEntr: 0, subtotal: 0,
+      estat: "Exclòs juvenil (Ap. 4.3)", estatClass: "pill-err"
+    };
+  }
+
+  // 0b. Exclusió Campionats d'Europa per a categories que no siguin màxima categoria absoluta (Apartat 1.4)
+  if (regles.tipusLliga === "CAMPIONAT D'EUROPA" && !regles.potEuropa) {
+    return {
+      paxAccDesp: 0, paxAccEntr: 0, nits: 0,
+      importDesp: 0, importTrans: 0, importManut: 0, importEntr: 0, subtotal: 0,
+      estat: "Només 1a cat. absoluta (Ap. 1.4)", estatClass: "pill-err"
+    };
+  }
+
+  // 1. Entrenamientos (solo en liga regular absoluta, aplica a partidos en casa y fuera)
+  if (regles.teEntrenaments && paxAccEntr > 0) {
+    importEntr = paxAccEntr * m.entrenaments;
+  }
+
+  // 2. Partido A CASA (en Campeonatos de Europa no existen partidos en casa)
+  if (fila.onEs === "A CASA") {
+    nits = 0;
+    if (regles.tipusLliga === "CAMPIONAT D'EUROPA") {
+      estat = "No escau a Europa";
+      estatClass = "pill-err";
+      return { paxAccDesp: 0, paxAccEntr: 0, nits: 0, importDesp: 0, importTrans: 0, importManut: 0, importEntr: 0, subtotal: 0, estat, estatClass };
+    }
+    if (paxActa === 0) {
+      estat = "Falta PAX";
+      estatClass = "pill-warn";
+    }
+    return {
+      paxAccDesp: 0, paxAccEntr, nits: 0,
+      importDesp: 0, importTrans: 0, importManut: 0, importEntr,
+      subtotal: importEntr, estat, estatClass
+    };
+  }
+
+  // 3a. Partido FORA DE CASA en la MATEIXA ILLA -> solo entrenamientos (si corresponde)
+  if (fila.desti === "MATEIXA ILLA") {
+    nits = 0;
+    if (paxActa === 0) {
+      estat = "Falta PAX";
+      estatClass = "pill-warn";
+    }
+    return {
+      paxAccDesp: 0, paxAccEntr, nits: 0,
+      importDesp: 0, importTrans: 0, importManut: 0, importEntr,
+      subtotal: importEntr, estat, estatClass
+    };
+  }
+
+  // Validar que se hayan indicado fecha de ida y fecha de vuelta para cualquier desplazamiento fuera de la isla
+  const faltenDates = (!fila.dataAnada || !fila.dataTornada);
+  if (faltenDates) {
+    return {
+      paxAccDesp: 0, paxAccEntr, nits: 0,
+      importDesp: 0, importTrans: 0, importManut: 0, importEntr,
+      subtotal: importEntr,
+      estat: paxActa === 0 ? "Falta PAX i dates" : "Falten dates",
+      estatClass: "pill-warn"
+    };
+  }
+
+// 3b. Partido FORA DE CASA en UNA ALTRA ILLA (Balears) -> transport terrestre + manutención + entrenamientos (sin desplazamiento avión/barco)
+  if (fila.desti === "UNA ALTRA ILLA (BALEARS)") {
+    importTrans = paxAccEntr * m.transportTerrestre;
+    const modulManutIlla = (nits === 0) ? m.manutencioSensePernocta : (nits * m.manutencioAmbPernocta);
+    importManut = paxAccDesp * modulManutIlla;
+    if (paxActa === 0) {
+      estat = "Falta PAX";
+      estatClass = "pill-warn";
+    }
+    return {
+      paxAccDesp, paxAccEntr, nits,
+      importDesp: 0, importTrans, importManut, importEntr,
+      subtotal: importTrans + importManut + importEntr, estat, estatClass
+    };
+  }
+
+  // 4. Caso especial: Campeonato de Europa FUERA DE ESPAÑA (Apartado 11.7.A.5)
+  const esEuropaForaEspanya = (regles.tipusLliga === "CAMPIONAT D'EUROPA" && fila.ambitEuropa === "ESTRANGER");
+
+  if (esEuropaForaEspanya) {
+    const maxNits = (fila.modalitatEuropa === "CONCENTRACIO") ? eu.maxNitsConcentracio : eu.maxNitsPartitUnic;
+    const nitsComputables = Math.min(nits, maxNits);
+    const costRealViatge = Math.max(0, parseFloat(fila.costRealViatge || "0"));
+    const costRealAllotj = Math.max(0, parseFloat(fila.costRealAllotj || "0"));
+
+    // 100% del coste justificado con topes de 400 €/PAX viaje y 95 €/noche/PAX alojamiento+manutención
+    const topallViatge = paxAccDesp * eu.maxViatgePerPax;
+    const topallAllotj = paxAccDesp * nitsComputables * eu.maxAllotjamentManutencioNit;
+
+    importDesp = Math.min(costRealViatge, topallViatge);
+    importManut = Math.min(costRealAllotj, topallAllotj);
+    importTrans = 0; // El transporte terrestre solo aplica dentro del territorio nacional (Ap. 4.1.b)
+
+    if (paxActa === 0) {
+      estat = "Falta PAX";
+      estatClass = "pill-warn";
+    } else if (nits > maxNits) {
+      estat = `Límit ${maxNits} nits Eu.`;
+      estatClass = "pill-warn";
+    } else if (!fila.numFactura && (importDesp > 0 || importManut > 0)) {
+      estat = "Falta factura";
+      estatClass = "pill-warn";
+    }
+
+    return {
+      paxAccDesp, paxAccEntr, nits: nitsComputables,
+      importDesp, importTrans, importManut, importEntr,
+      subtotal: importDesp + importManut + importEntr, estat, estatClass
+    };
+  }
+
+  // 5. Desplazamiento en TERRITORIO NACIONAL (Liga, Play-off/Copa o Europa con sede en España)
+  // Nota: Transporte terrestre usa paxAccEntr (máximo base Taula 1, sin incremento +2/+1 de Ap. 12.3.e-f)
+  const clauIlla = (illaOrigen === "FORMENTERA") ? "EIVISSA" : illaOrigen;
+  const tarifa = (CONFIG_CONVOCATORIA.tarifesTransport[clauIlla] || {})[fila.desti] || 0;
+
+  importDesp = paxAccDesp * tarifa;
+  importTrans = paxAccEntr * m.transportTerrestre;
+  const modulManut = (nits === 0) ? m.manutencioSensePernocta : (nits * m.manutencioAmbPernocta);
+  importManut = paxAccDesp * modulManut;
+
+  if (paxActa === 0) {
+    estat = "Falta PAX";
+    estatClass = "pill-warn";
+  } else if (tarifa === 0) {
+    estat = "Tria destí";
+    estatClass = "pill-warn";
+  } else if (!fila.numFactura && importDesp > 0) {
+    estat = "Falta factura";
+    estatClass = "pill-warn";
+  }
+
+  return {
+    paxAccDesp,
+    paxAccEntr,
+    nits,
+    importDesp,
+    importTrans,
+    importManut,
+    importEntr,
+    subtotal: importDesp + importTrans + importManut + importEntr,
+    estat,
+    estatClass
+  };
+}
+
+/**
+ * Formatea un valor numérico como moneda en euros (ej: "1.250,00 €").
+ * @param {number} val Valor numérico
+ * @returns {string} Cadena formateada
+ */
+function fmtEur(val) {
+  return val.toLocaleString("ca-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+}
+
+/* ============================================================================
+   BLOQUE 3: GESTIÓN INTERACTIVA DE LA TABLA DE DESPLAZAMIENTOS
+   ============================================================================ */
+
+/**
+ * Se ejecuta al cambiar el tipo de competición. Si se elige "CAMPIONAT D'EUROPA",
+ * convierte automáticamente cualquier fila que estuviera "A CASA" a "FORA DE CASA",
+ * ya que en competiciones europeas no existen partidos en casa.
+ */
+
+/**
+ * Suma o resta un número de días a una fecha ISO (YYYY-MM-DD).
+ * @param {string} isoDate Fecha base YYYY-MM-DD
+ * @param {number} days Días a sumar (negativo para restar)
+ * @returns {string} Nueva fecha YYYY-MM-DD
+ */
+function sumarDiesISO(isoDate, days) {
+  const parts = isoDate.split("-").map(Number);
+  const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + days));
+  return dt.toISOString().slice(0, 10);
+}
+
+/**
+ * Suma o resta un número de meses calendario a una fecha ISO (YYYY-MM-DD).
+ * @param {string} isoDate Fecha base YYYY-MM-DD
+ * @param {number} months Meses a sumar (negativo para restar)
+ * @returns {string} Nueva fecha YYYY-MM-DD
+ */
+function sumarMesosISO(isoDate, months) {
+  const parts = isoDate.split("-").map(Number);
+  const y = parts[0];
+  const m = (parts[1] - 1) + months;
+  const d = parts[2];
+  const lastDayTarget = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const dt = new Date(Date.UTC(y, m, Math.min(d, lastDayTarget)));
+  return dt.toISOString().slice(0, 10);
+}
+
+/**
+ * Devuelve los límites mínimo y máximo admitidos para fechas de competición y
+ * fechas de factura según el período seleccionado y los márgenes de config.js.
+ * @returns {Object} { compMin, compMax, facMin, facMax }
+ */
+function obtenirRangsDatesPeriode() {
+  const clau = document.getElementById("periodeJustificacio").value || "P1";
+  const p = (CONFIG_CONVOCATORIA.periodes && CONFIG_CONVOCATORIA.periodes[clau]) || {
+    inici: clau === "P2" ? "2027-01-01" : "2026-08-01",
+    fi: clau === "P2" ? "2027-07-31" : "2026-12-31"
+  };
+  const margeDies = (typeof CONFIG_CONVOCATORIA.margeDiesCompeticio === "number") ? CONFIG_CONVOCATORIA.margeDiesCompeticio : 3;
+  const margeDiesFac = (typeof CONFIG_CONVOCATORIA.margeDiesFactura === "number") ? CONFIG_CONVOCATORIA.margeDiesFactura : 30;
+
+  return {
+    compMin: sumarDiesISO(p.inici, -margeDies),
+    compMax: sumarDiesISO(p.fi, margeDies),
+    facMin: sumarDiesISO(p.inici, -margeDiesFac),
+    facMax: sumarDiesISO(p.fi, margeDiesFac)
+  };
+}
+
+/**
+ * Formatea una fecha YYYY-MM-DD a DD/MM/AAAA para mensajes al usuario.
+ */
+function fmtDataCurt(isoDate) {
+  if (!isoDate) return "";
+  const p = isoDate.split("-");
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : isoDate;
+}
+
+/**
+ * Bloquea las opciones PLAY-OFF / COPA y CAMPIONAT D'EUROPA cuando el equipo
+ * seleccionado es de categoría juvenil (Apartat 4.3), forzando LLIGA REGULAR.
+ */
+function actualitzarRestriccionsJuvenil() {
+  const idx = parseInt(document.getElementById("esportCategoria").value || "0", 10);
+  const catObj = CONFIG_CONVOCATORIA.categories[idx] || CONFIG_CONVOCATORIA.categories[0];
+  const selLliga = document.getElementById("tipusLliga");
+  const esJuvenil = !!catObj.juvenil;
+  const potEuropa = (!esJuvenil && catObj.nivell === 1); // Apartado 1.4: solo máxima categoría absoluta
+
+  Array.from(selLliga.options).forEach(opt => {
+    if (opt.value === "PLAY-OFF / COPA") {
+      opt.disabled = esJuvenil;
+    } else if (opt.value === "CAMPIONAT D'EUROPA") {
+      opt.disabled = !potEuropa;
+    }
+  });
+
+  if (esJuvenil && selLliga.value !== "LLIGA REGULAR") {
+    selLliga.value = "LLIGA REGULAR";
+  } else if (!potEuropa && selLliga.value === "CAMPIONAT D'EUROPA") {
+    selLliga.value = "LLIGA REGULAR";
+  }
+}
+
+/**
+ * Gestiona el cambio de deporte/categoría aplicando restricciones juveniles.
+ */
+function canviarEsportCategoria() {
+  actualitzarRestriccionsJuvenil();
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
+ * Gestiona el cambio de período de solicitud actualizando los límites min/max
+ * de los campos de fecha y limpiando fechas que queden fuera de rango.
+ */
+function canviarPeriode() {
+  const rangs = obtenirRangsDatesPeriode();
+  filesDespeses.forEach(f => {
+    if (f.dataAnada && (f.dataAnada < rangs.compMin || f.dataAnada > rangs.compMax)) f.dataAnada = "";
+    if (f.dataTornada && (f.dataTornada < rangs.compMin || f.dataTornada > rangs.compMax)) f.dataTornada = "";
+  });
+  filesFactures.forEach(fac => {
+    if (fac.dataFactura && (fac.dataFactura < rangs.facMin || fac.dataFactura > rangs.facMax)) fac.dataFactura = "";
+    if (fac.dataPagament && (fac.dataPagament < rangs.facMin || fac.dataPagament > rangs.facMax)) fac.dataPagament = "";
+  });
+  renderitzarTaulaDespeses();
+  renderitzarTaulaFactures();
+  recalcularTot();
+}
+
+function canviarTipusLliga() {
+  const tipusLliga = document.getElementById("tipusLliga").value;
+  if (tipusLliga === "CAMPIONAT D'EUROPA") {
+    filesDespeses.forEach(f => {
+      if (f.onEs === "A CASA") f.onEs = "FORA DE CASA";
+    });
+  }
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
+ * Añade una nueva fila a la tabla de desplazamientos y actualiza la vista.
+ * @param {Object} [dadesInicials] Valores opcionales para inicializar la fila
+ */
+function afegirFilaDespesa(dadesInicials) {
+  const illa = document.getElementById("illaOrigen").value;
+  const destins = obtenirDestinsPerIlla(illa);
+  filesDespeses.push(Object.assign({
+    onEs: "FORA DE CASA",
+    jornada: "",
+    dataAnada: "",
+    dataTornada: "",
+    contrari: "",
+    desti: destins[0] || "BARCELONA (avió)",
+    ambitEuropa: "NACIONAL",
+    modalitatEuropa: "PARTIT_UNIC",
+    costRealViatge: 0,
+    costRealAllotj: 0,
+    paxActa: 0,
+    numFactura: ""
+  }, dadesInicials || {}));
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
+ * Elimina una fila de desplazamientos por su índice.
+ * @param {number} idx Índice en el array filesDespeses
+ */
+function eliminarFilaDespesa(idx) {
+  filesDespeses.splice(idx, 1);
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
+ * Actualiza un campo concreto de una fila de desplazamientos y dispara el recálculo.
+ * @param {number} idx Índice de la fila
+ * @param {string} camp Nombre del campo modificado
+ * @param {*} valor Nuevo valor
+ */
+function actualitzarFilaDespesa(idx, camp, valor) {
+  if ((camp === "dataAnada" || camp === "dataTornada") && valor) {
+    const rangs = obtenirRangsDatesPeriode();
+    if (valor < rangs.compMin || valor > rangs.compMax) {
+      alert(`La data de competició ha d'estar compresa entre el ${fmtDataCurt(rangs.compMin)} i el ${fmtDataCurt(rangs.compMax)} (període seleccionat ± ${CONFIG_CONVOCATORIA.margeDiesCompeticio} dies de marge).`);
+      renderitzarTaulaDespeses();
+      recalcularTot();
+      return;
+    }
+  }
+  filesDespeses[idx][camp] = valor;
+  if (camp === "onEs" || camp === "ambitEuropa" || camp === "desti") {
+    renderitzarTaulaDespeses();
+  }
+  recalcularTot();
+}
+
+/**
+ * Construye las opciones HTML del desplegable de facturas para vincular cada
+ * desplazamiento con las facturas dadas de alta en la Sección 3.
+ * @param {string} facturaSeleccionada Número de factura actualmente asignado
+ * @returns {string} HTML de las etiquetas <option>
+ */
+function construirOpcionsFactures(facturaSeleccionada) {
+  const disponibles = filesFactures
+    .map(f => (f.numFactura || "").trim())
+    .filter(num => num.length > 0);
+
+  let html = `<option value="">-- Sense factura --</option>`;
+  disponibles.forEach(num => {
+    const sel = (num === facturaSeleccionada) ? "selected" : "";
+    html += `<option value="${num.replace(/"/g, "&quot;")}" ${sel}>${num}</option>`;
+  });
+
+  // Si la fila tenía un número de factura guardado que aún no está en la tabla inferior, conservarlo visible
+  if (facturaSeleccionada && !disponibles.includes(facturaSeleccionada)) {
+    html += `<option value="${facturaSeleccionada.replace(/"/g, "&quot;")}" selected>${facturaSeleccionada} (no llistada)</option>`;
+  }
+  return html;
+}
+
+/**
+ * Renderiza todas las filas de la tabla de jornadas y desplazamientos.
+ */
+function renderitzarTaulaDespeses() {
+  const tbody = document.getElementById("tbodyDespeses");
+  const illa = document.getElementById("illaOrigen").value;
+  const tipusLliga = document.getElementById("tipusLliga").value;
+  const destins = obtenirDestinsPerIlla(illa);
+  const esEuropa = (tipusLliga === "CAMPIONAT D'EUROPA");
+  const rangs = obtenirRangsDatesPeriode();
+
+  document.getElementById("thExtraEuropa").style.display = esEuropa ? "" : "none";
+  tbody.innerHTML = "";
+
+  filesDespeses.forEach((f, idx) => {
+    // En Campeonatos de Europa nunca se permiten partidos "A CASA"
+    if (esEuropa && f.onEs === "A CASA") {
+      f.onEs = "FORA DE CASA";
+    }
+
+    // Asegurar que el destino seleccionado existe en la lista de la isla actual
+    if (f.onEs === "FORA DE CASA" && f.desti !== "UNA ALTRA ILLA (BALEARS)" && f.desti !== "MATEIXA ILLA" && !destins.includes(f.desti)) {
+      f.desti = destins[0] || "";
+    }
+
+    const tr = document.createElement("tr");
+    const esCasa = (f.onEs === "A CASA");
+    const esEuEstranger = (esEuropa && !esCasa && f.ambitEuropa === "ESTRANGER");
+
+    // Selector de ubicación (en Europa solo permite FORA DE CASA)
+    const htmlOnEs = esEuropa
+      ? `<select onchange="actualitzarFilaDespesa(${idx}, 'onEs', this.value)">
+           <option value="FORA DE CASA" selected>FORA DE CASA</option>
+         </select>`
+      : `<select onchange="actualitzarFilaDespesa(${idx}, 'onEs', this.value)">
+           <option value="FORA DE CASA" ${f.onEs === "FORA DE CASA" ? "selected" : ""}>FORA DE CASA</option>
+           <option value="A CASA" ${f.onEs === "A CASA" ? "selected" : ""}>A CASA</option>
+         </select>`;
+
+    // Selector de destino o ámbito europeo (nacional vs. extranjero)
+    let htmlDesti = "";
+    if (esCasa) {
+      htmlDesti = `<span style="color:#666;">Mateixa illa (local)</span>`;
+    } else if (esEuropa) {
+      htmlDesti = `
+        <select onchange="actualitzarFilaDespesa(${idx}, 'ambitEuropa', this.value)" style="margin-bottom:4px;">
+          <option value="NACIONAL" ${f.ambitEuropa === "NACIONAL" ? "selected" : ""}>Europa: Territori nacional (mòduls)</option>
+          <option value="ESTRANGER" ${f.ambitEuropa === "ESTRANGER" ? "selected" : ""}>Europa: Fora d'Espanya (cost real)</option>
+        </select>
+        ${!esEuEstranger ? `
+          <select onchange="actualitzarFilaDespesa(${idx}, 'desti', this.value)">
+            ${destins.map(d => `<option value="${d}" ${f.desti === d ? "selected" : ""}>${d}</option>`).join("")}
+          </select>
+        ` : `<span style="font-size:11px; color:#555;">Viatge internacional</span>`}
+      `;
+    } else {
+      htmlDesti = `
+        <select onchange="actualitzarFilaDespesa(${idx}, 'desti', this.value)">
+          ${destins.map(d => `<option value="${d}" ${f.desti === d ? "selected" : ""}>${d}</option>`).join("")}
+          <option value="UNA ALTRA ILLA (BALEARS)" ${f.desti === "UNA ALTRA ILLA (BALEARS)" ? "selected" : ""}>UNA ALTRA ILLA (Balears)</option>
+          <option value="MATEIXA ILLA" ${f.desti === "MATEIXA ILLA" ? "selected" : ""}>MATEIXA ILLA</option>
+        </select>
+      `;
+    }
+
+    // Columna adicional de coste real y modalidad para Europa fuera de España
+    let htmlExtraEu = "";
+    if (esEuropa) {
+      if (esEuEstranger) {
+        htmlExtraEu = `
+          <div style="display:flex; flex-direction:column; gap:4px; min-width:165px;">
+            <select onchange="actualitzarFilaDespesa(${idx}, 'modalitatEuropa', this.value)">
+              <option value="PARTIT_UNIC" ${f.modalitatEuropa === "PARTIT_UNIC" ? "selected" : ""}>Partit únic (màx. 2 nits)</option>
+              <option value="CONCENTRACIO" ${f.modalitatEuropa === "CONCENTRACIO" ? "selected" : ""}>Concentració (màx. 5 nits)</option>
+            </select>
+            <input type="number" step="0.01" min="0" placeholder="Cost bitllets (€)" value="${f.costRealViatge || ""}"
+              onchange="actualitzarFilaDespesa(${idx}, 'costRealViatge', this.value)">
+            <input type="number" step="0.01" min="0" placeholder="Cost hotel+manut. (€)" value="${f.costRealAllotj || ""}"
+              onchange="actualitzarFilaDespesa(${idx}, 'costRealAllotj', this.value)">
+          </div>
+        `;
+      } else {
+        htmlExtraEu = `<span style="color:#777; font-size:11px;">Aplica mòduls nacionals</span>`;
+      }
+    }
+
+    // Desplegable de factura vinculado a la tabla de facturas (Sección 3)
+    const senseBitllet = esCasa || f.desti === "MATEIXA ILLA" || f.desti === "UNA ALTRA ILLA (BALEARS)";
+    const htmlFacturaSelect = `
+      <select style="min-width:115px;" ${senseBitllet ? "disabled" : ""} onchange="actualitzarFilaDespesa(${idx}, 'numFactura', this.value)">
+        ${construirOpcionsFactures(f.numFactura)}
+      </select>
+    `;
+
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td>${htmlOnEs}</td>
+      <td><input type="text" style="width:75px;" value="${f.jornada}" placeholder="J1" oninput="actualitzarFilaDespesa(${idx}, 'jornada', this.value)"></td>
+      <td><input type="date" min="${rangs.compMin}" max="${rangs.compMax}" value="${f.dataAnada}" onchange="actualitzarFilaDespesa(${idx}, 'dataAnada', this.value)"></td>
+      <td><input type="date" min="${rangs.compMin}" max="${rangs.compMax}" value="${f.dataTornada}" onchange="actualitzarFilaDespesa(${idx}, 'dataTornada', this.value)"></td>
+      <td><input type="text" style="min-width:130px;" value="${f.contrari}" placeholder="Equip rival" oninput="actualitzarFilaDespesa(${idx}, 'contrari', this.value)"></td>
+      <td style="min-width:185px;">${htmlDesti}</td>
+      <td class="center"><input type="number" min="0" max="60" style="width:58px; text-align:center;" value="${f.paxActa}" onchange="actualitzarFilaDespesa(${idx}, 'paxActa', this.value)"></td>
+      ${esEuropa ? `<td>${htmlExtraEu}</td>` : ""}
+      <td>${htmlFacturaSelect}</td>
+      <td class="num" id="resPax_${idx}">0</td>
+      <td class="num" id="resNits_${idx}">0</td>
+      <td class="num" id="resDesp_${idx}">0,00 €</td>
+      <td class="num" id="resTrans_${idx}">0,00 €</td>
+      <td class="num" id="resManut_${idx}">0,00 €</td>
+      <td class="num" id="resEntr_${idx}">0,00 €</td>
+      <td class="num"><strong id="resSub_${idx}">0,00 €</strong></td>
+      <td class="no-print col-estat-print"><span class="pill pill-ok" id="resEstat_${idx}">OK</span></td>
+      <td class="no-print"><button type="button" class="btn btn-danger" onclick="eliminarFilaDespesa(${idx})" title="Eliminar fila">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/**
+ * Recalcula todas las filas, actualiza los indicadores económicos (KPI)
+ * y refresca el panel de reglas del equipo seleccionado.
+ */
+function recalcularTot() {
+  if (typeof CONFIG_CONVOCATORIA === "undefined") return;
+  const regles = obtenirReglesEquip();
+  const illa = document.getElementById("illaOrigen").value;
+
+  // Actualizar banner informativo de reglas aplicables
+  document.getElementById("infoPaxBase").textContent = regles.paxBase + " PAX";
+  document.getElementById("infoPaxExtra").textContent = regles.paxExtra > 0 ? `+${regles.paxExtra} PAX (nivell ${regles.catObj.nivell})` : "0 PAX (3a categoria / juvenil)";
+  document.getElementById("infoPaxMaxDesp").textContent = regles.paxMaxDesp + " PAX";
+  document.getElementById("infoPaxMaxEntr").textContent = regles.paxMaxEntr + " PAX";
+  document.getElementById("infoEntrEstat").textContent = regles.teEntrenaments ? `Subvencionables (${fmtEur(CONFIG_CONVOCATORIA.moduls.entrenaments)}/PAX)` : "No subvencionables (Play-off/Copa/Europa/Juvenil)";
+
+  // Sincronizar columnas si cambia entre Europa y nacional
+  const esEuropa = (regles.tipusLliga === "CAMPIONAT D'EUROPA");
+  const thEuVisible = document.getElementById("thExtraEuropa").style.display !== "none";
+  if (esEuropa !== thEuVisible) {
+    renderitzarTaulaDespeses();
+  }
+
+  let totDesp = 0, totTrans = 0, totManut = 0, totEntr = 0;
+
+  filesDespeses.forEach((f, idx) => {
+    const res = calcularFila(f, regles, illa);
+    totDesp += res.importDesp;
+    totTrans += res.importTrans;
+    totManut += res.importManut;
+    totEntr += res.importEntr;
+
+    const elPax = document.getElementById(`resPax_${idx}`);
+    if (elPax) {
+      elPax.textContent = (f.onEs === "A CASA" || f.desti === "MATEIXA ILLA") ? res.paxAccEntr : (res.paxAccDesp !== res.paxAccEntr ? `${res.paxAccDesp} (${res.paxAccEntr} base)` : res.paxAccDesp);
+      document.getElementById(`resNits_${idx}`).textContent = res.nits;
+      document.getElementById(`resDesp_${idx}`).textContent = fmtEur(res.importDesp);
+      document.getElementById(`resTrans_${idx}`).textContent = fmtEur(res.importTrans);
+      document.getElementById(`resManut_${idx}`).textContent = fmtEur(res.importManut);
+      document.getElementById(`resEntr_${idx}`).textContent = fmtEur(res.importEntr);
+      document.getElementById(`resSub_${idx}`).textContent = fmtEur(res.subtotal);
+      const pill = document.getElementById(`resEstat_${idx}`);
+      pill.textContent = res.estat;
+      pill.className = "pill " + res.estatClass;
+    }
+  });
+
+  const granTotal = totDesp + totTrans + totManut + totEntr;
+  document.getElementById("kpiDesp").textContent = fmtEur(totDesp);
+  document.getElementById("kpiTrans").textContent = fmtEur(totTrans);
+  document.getElementById("kpiManut").textContent = fmtEur(totManut);
+  document.getElementById("kpiEntr").textContent = fmtEur(totEntr);
+  document.getElementById("kpiTotal").textContent = fmtEur(granTotal);
+}
+
+/* ============================================================================
+   BLOQUE 4: GESTIÓN DE LA TABLA DE FACTURAS Y SINCRONIZACIÓN DE DESPLEGABLES
+   ============================================================================ */
+
+/**
+ * Añade una nueva factura a la relación justificativa y actualiza los desplegables.
+ * @param {Object} [dades] Datos iniciales de la factura
+ */
+function afegirFilaFactura(dades) {
+  filesFactures.push(Object.assign({
+    numFactura: "",
+    perceptor: "",
+    cif: "",
+    dataFactura: "",
+    dataPagament: "",
+    importEur: 0,
+    obs: ""
+  }, dades || {}));
+  renderitzarTaulaFactures();
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
+ * Elimina una factura de la lista y actualiza los desplegables superiores.
+ * @param {number} idx Índice en filesFactures
+ */
+function eliminarFilaFactura(idx) {
+  filesFactures.splice(idx, 1);
+  renderitzarTaulaFactures();
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
+ * Actualiza un campo de una factura. Si cambia el número de factura, refresca
+ * los desplegables de la tabla de desplazamientos para mantenerlos sincronizados.
+ * @param {number} idx Índice de la factura
+ * @param {string} camp Campo modificado
+ * @param {*} valor Nuevo valor
+ */
+function actualitzarFactura(idx, camp, valor) {
+  if ((camp === "dataFactura" || camp === "dataPagament") && valor) {
+    const rangs = obtenirRangsDatesPeriode();
+    if (valor < rangs.facMin || valor > rangs.facMax) {
+      alert(`La data de la factura/pagament ha d'estar compresa entre el ${fmtDataCurt(rangs.facMin)} i el ${fmtDataCurt(rangs.facMax)} (període seleccionat ± ${CONFIG_CONVOCATORIA.margeDiesFactura ?? 30} dies de marge).`);
+      renderitzarTaulaFactures();
+      return;
+    }
+  }
+  filesFactures[idx][camp] = valor;
+  if (camp === "importEur") {
+    recalcularTotalFactures();
+  } else if (camp === "numFactura") {
+    renderitzarTaulaDespeses();
+    recalcularTot();
+  }
+}
+
+/**
+ * Renderiza la tabla de facturas justificativas.
+ */
+function renderitzarTaulaFactures() {
+  const tbody = document.getElementById("tbodyFactures");
+  const rangs = obtenirRangsDatesPeriode();
+  tbody.innerHTML = "";
+  filesFactures.forEach((fac, idx) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td><input type="text" style="width:105px;" value="${fac.numFactura}" placeholder="F-2026/01" oninput="actualitzarFactura(${idx}, 'numFactura', this.value)"></td>
+      <td><input type="text" style="min-width:170px;" value="${fac.perceptor}" placeholder="Viatges / Aerolínia" oninput="actualitzarFactura(${idx}, 'perceptor', this.value)"></td>
+      <td><input type="text" style="width:105px;" value="${fac.cif}" placeholder="B07000000" oninput="actualitzarFactura(${idx}, 'cif', this.value)"></td>
+      <td><input type="date" min="${rangs.facMin}" max="${rangs.facMax}" value="${fac.dataFactura}" onchange="actualitzarFactura(${idx}, 'dataFactura', this.value)"></td>
+      <td><input type="date" min="${rangs.facMin}" max="${rangs.facMax}" value="${fac.dataPagament}" onchange="actualitzarFactura(${idx}, 'dataPagament', this.value)"></td>
+      <td class="num"><input type="number" step="0.01" min="0" style="width:95px; text-align:right;" value="${fac.importEur || ""}" oninput="actualitzarFactura(${idx}, 'importEur', this.value)"></td>
+      <td><input type="text" style="min-width:130px;" value="${fac.obs}" placeholder="Vols anada/tornada" oninput="actualitzarFactura(${idx}, 'obs', this.value)"></td>
+      <td class="no-print"><button type="button" class="btn btn-danger" onclick="eliminarFilaFactura(${idx})">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  recalcularTotalFactures();
+}
+
+/**
+ * Suma el importe total de todas las facturas introducidas.
+ */
+function recalcularTotalFactures() {
+  const suma = filesFactures.reduce((acc, f) => acc + (parseFloat(f.importEur) || 0), 0);
+  document.getElementById("totalFactures").textContent = fmtEur(suma);
+}
+
+/* ============================================================================
+   BLOQUE 5: EXPORTACIÓN E IMPORTACIÓN DE BORRADORES (.JSON), .CSV Y PDF
+   ============================================================================ */
+
+/**
+ * Descarga un archivo JSON con todo el estado actual del formulario para que
+ * el club pueda guardar su trabajo y retomarlo más adelante.
+ */
+function exportarEsborranyJSON() {
+  const estat = {
+    temporada: CONFIG_CONVOCATORIA.temporada,
+    nomClub: document.getElementById("nomClub").value,
+    nifClub: document.getElementById("nifClub").value,
+    nomEquip: document.getElementById("nomEquip").value,
+    illaOrigen: document.getElementById("illaOrigen").value,
+    esportCategoria: document.getElementById("esportCategoria").value,
+    tipusLliga: document.getElementById("tipusLliga").value,
+    periodeJustificacio: document.getElementById("periodeJustificacio").value,
+    checkPagades: document.getElementById("checkPagades").checked,
+    filesDespeses,
+    filesFactures
+  };
+  const blob = new Blob([JSON.stringify(estat, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `esborrany_trasllats_${(estat.nomClub || "club").replace(/\s+/g, "_")}.json`;
+  a.click();
+}
+
+/**
+ * Carga un archivo JSON previamente guardado y restaura todas las tablas.
+ * @param {Event} ev Evento change del input type="file"
+ */
+function importarEsborranyJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      document.getElementById("nomClub").value = data.nomClub || "";
+      document.getElementById("nifClub").value = data.nifClub || "";
+      document.getElementById("nomEquip").value = data.nomEquip || "";
+      document.getElementById("illaOrigen").value = data.illaOrigen || "MALLORCA";
+      document.getElementById("esportCategoria").value = data.esportCategoria || "0";
+      document.getElementById("tipusLliga").value = data.tipusLliga || "LLIGA REGULAR";
+      actualitzarRestriccionsJuvenil();
+      document.getElementById("periodeJustificacio").value = data.periodeJustificacio || "P1";
+      document.getElementById("checkPagades").checked = !!data.checkPagades;
+      filesFactures = data.filesFactures || [];
+      filesDespeses = data.filesDespeses || [];
+      renderitzarTaulaFactures();
+      renderitzarTaulaDespeses();
+      recalcularTot();
+    } catch (err) {
+      alert("El fitxer JSON no té un format vàlid.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+/**
+ * Exporta el desglose de jornadas y cálculos en formato CSV (separado por punto y coma)
+ * compatible con Excel y bases de datos administrativas.
+ */
+function exportarCSV() {
+  const regles = obtenirReglesEquip();
+  const illa = document.getElementById("illaOrigen").value;
+  const capcalera = ["Num", "OnEs", "Jornada", "DataAnada", "DataTornada", "Contrari", "Desti", "PAX_Acta", "PAX_Acceptat", "Nits", "Desplacaments", "Transport", "Manutencio", "Entrenaments", "Subtotal", "Factura"];
+  const linies = [capcalera.join(";")];
+
+  filesDespeses.forEach((f, idx) => {
+    const r = calcularFila(f, regles, illa);
+    linies.push([
+      idx + 1, f.onEs, f.jornada, f.dataAnada, f.dataTornada,
+      `"${(f.contrari || "").replace(/"/g, '""')}"`,
+      `"${f.desti}"`, f.paxActa,
+      (f.onEs === "A CASA" ? r.paxAccEntr : r.paxAccDesp),
+      r.nits,
+      r.importDesp.toFixed(2).replace(".", ","),
+      r.importTrans.toFixed(2).replace(".", ","),
+      r.importManut.toFixed(2).replace(".", ","),
+      r.importEntr.toFixed(2).replace(".", ","),
+      r.subtotal.toFixed(2).replace(".", ","),
+      `"${f.numFactura || ""}"`
+    ].join(";"));
+  });
+
+  const blob = new Blob(["﻿" + linies.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `justificacio_trasllats_${CONFIG_CONVOCATORIA.temporada.replace("/", "-")}.csv`;
+  a.click();
+}
+
+/**
+ * Valida los campos obligatorios mínimos y lanza la vista de impresión/PDF del navegador.
+ */
+
+/**
+ * Prepara el DOM antes de imprimir / generar PDF:
+ * Crea o actualiza un <span class="print-text"> junto a cada <input> y <select>
+ * con su texto completo (evitando recortes de ancho) y oculta los controles de formulario.
+ */
+function prepararVistaImpressio() {
+  document.querySelectorAll("input[type='text'], input[type='number'], input[type='date'], select").forEach(el => {
+    // No procesar elementos dentro de pestañas ocultas en modo admin
+    if (el.closest(".tab-panel") && !el.closest(".tab-panel").classList.contains("active")) return;
+
+    let textVal = "";
+    if (el.tagName === "SELECT") {
+      const opt = el.options[el.selectedIndex];
+      textVal = opt ? opt.textContent.trim() : "";
+    } else if (el.type === "date" && el.value) {
+      const parts = el.value.split("-");
+      textVal = (parts.length === 3) ? `${parts[2]}/${parts[1]}/${parts[0]}` : el.value;
+    } else {
+      textVal = (el.value || "").trim();
+    }
+
+    let mirror = el.nextElementSibling;
+    if (!mirror || !mirror.classList.contains("print-text")) {
+      mirror = document.createElement("span");
+      mirror.className = "print-text";
+      el.insertAdjacentElement("afterend", mirror);
+    }
+    mirror.textContent = textVal || "—";
+    el.classList.add("print-hide");
+  });
+}
+
+// Ejecutar también si el usuario pulsa Ctrl+P directamente desde el navegador
+window.addEventListener("beforeprint", prepararVistaImpressio);
+
+function generarPDFOficial() {
+  if (!document.getElementById("nomClub").value.trim()) {
+    alert("Introdueix el nom del club esportiu abans de generar el PDF.");
+    return;
+  }
+  if (!document.getElementById("checkPagades").checked) {
+    alert("Has de marcar la casella de declaració responsable de pagament efectiu (Apartat 12.3.b).");
+    return;
+  }
+  prepararVistaImpressio();
+  window.print();
+}
+
+  </script>
+</body>
+</html>
