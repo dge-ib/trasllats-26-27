@@ -338,6 +338,45 @@ tr:hover td {
 .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
 .pill-err { background: var(--err-bg); color: var(--err-text); }
 
+/* Badges de facturas múltiples vinculadas por desplazamiento */
+.factures-multi-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 125px;
+}
+
+.factures-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.factura-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--caib-light);
+  border: 1px solid #b6d0ea;
+  color: var(--caib-navy);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.factura-tag button {
+  background: none;
+  border: none;
+  color: #a40e26;
+  cursor: pointer;
+  padding: 0 1px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -580,7 +619,7 @@ tr:hover td {
 }
 </style>
   <!-- Carga externa de parámetros oficiales (no editable por el solicitante) -->
-  <script src="config_2026_2027-v5.js"></script>
+  <script src="config_2026_2027-v6.js"></script>
 </head>
 <body onload="inicialitzarApp()">
   <!-- ======================================================================
@@ -738,7 +777,7 @@ tr:hover td {
           <th>Àmbit / Port-Aeroport destí *</th>
           <th class="center">PAX acta *</th>
           <th id="thExtraEuropa" style="display:none;">Dades Europa (Fora Espanya)</th>
-          <th>Núm. Factura</th>
+          <th>Núm. Factures *</th>
           <th class="num">PAX acc.</th>
           <th class="num">Nits</th>
           <th class="num">Desplaç.</th>
@@ -764,7 +803,7 @@ tr:hover td {
     <button type="button" class="btn btn-secondary no-print" onclick="afegirFilaFactura()">+ Afegir factura</button>
   </h2>
   <p style="font-size:12px; color:var(--text-muted); margin-top:-6px; margin-bottom:10px;">
-    Introdueix primer les factures aquí perquè apareguin al desplegable de selecció de cada desplaçament.
+    Introdueix primer les factures aquí perquè apareguin al desplegable de selecció de cada desplaçament (en pots vincular una o diverses per desplaçament; mínim 1).
   </p>
   <div class="table-wrap">
     <table id="taulaFactures">
@@ -839,6 +878,20 @@ tr:hover td {
 // Arrays en memoria que almacenan las filas de desplazamientos y facturas
 let filesDespeses = [];
 let filesFactures = [];
+
+/**
+ * Normaliza las facturas vinculadas a una fila de desplazamiento a un array de strings no vacíos.
+ * Mantiene compatibilidad con borradores antiguos que usaban numFactura (string).
+ */
+function obtenirFacturesFila(fila) {
+  if (Array.isArray(fila.numFactures)) {
+    return fila.numFactures.map(v => String(v || "").trim()).filter(Boolean);
+  }
+  if (typeof fila.numFactura === "string" && fila.numFactura.trim()) {
+    return [fila.numFactura.trim()];
+  }
+  return [];
+}
 
 /**
  * Inicializa la aplicación al cargar el DOM:
@@ -1009,6 +1062,7 @@ function calcularFila(fila, regles, illaOrigen) {
   const paxActa = Math.max(0, parseInt(fila.paxActa || "0", 10));
   const paxAccDesp = Math.min(paxActa, regles.paxMaxDesp);
   const paxAccEntr = Math.min(paxActa, regles.paxMaxEntr);
+  const facturesFila = obtenirFacturesFila(fila);
 
   let nits = calcularNits(fila.dataAnada, fila.dataTornada);
   let importDesp = 0;
@@ -1125,8 +1179,8 @@ function calcularFila(fila, regles, illaOrigen) {
     } else if (nits > maxNits) {
       estat = `Límit ${maxNits} nits Eu.`;
       estatClass = "pill-warn";
-    } else if (!fila.numFactura && (importDesp > 0 || importManut > 0)) {
-      estat = "Falta factura";
+    } else if (facturesFila.length === 0 && (importDesp > 0 || importManut > 0)) {
+      estat = "Falta factura (mín. 1)";
       estatClass = "pill-warn";
     }
 
@@ -1153,8 +1207,8 @@ function calcularFila(fila, regles, illaOrigen) {
   } else if (tarifa === 0) {
     estat = "Tria destí";
     estatClass = "pill-warn";
-  } else if (!fila.numFactura && importDesp > 0) {
-    estat = "Falta factura";
+  } else if (facturesFila.length === 0 && importDesp > 0) {
+    estat = "Falta factura (mín. 1)";
     estatClass = "pill-warn";
   }
 
@@ -1186,12 +1240,6 @@ function fmtEur(val) {
    ============================================================================ */
 
 /**
- * Se ejecuta al cambiar el tipo de competición. Si se elige "CAMPIONAT D'EUROPA",
- * convierte automáticamente cualquier fila que estuviera "A CASA" a "FORA DE CASA",
- * ya que en competiciones europeas no existen partidos en casa.
- */
-
-/**
  * Suma o resta un número de días a una fecha ISO (YYYY-MM-DD).
  * @param {string} isoDate Fecha base YYYY-MM-DD
  * @param {number} days Días a sumar (negativo para restar)
@@ -1221,7 +1269,8 @@ function sumarMesosISO(isoDate, months) {
 
 /**
  * Devuelve los límites mínimo y máximo admitidos para fechas de competición y
- * fechas de factura según el período seleccionado y los márgenes de config.js.
+ * fechas de factura según el período seleccionado y los márgenes de config.js
+ * (diferenciando inicio y final de período).
  * @returns {Object} { compMin, compMax, facMin, facMax }
  */
 function obtenirRangsDatesPeriode() {
@@ -1230,14 +1279,28 @@ function obtenirRangsDatesPeriode() {
     inici: clau === "P2" ? "2027-01-01" : "2026-08-01",
     fi: clau === "P2" ? "2027-07-31" : "2026-12-31"
   };
-  const margeDies = (typeof CONFIG_CONVOCATORIA.margeDiesCompeticio === "number") ? CONFIG_CONVOCATORIA.margeDiesCompeticio : 3;
-  const margeDiesFac = (typeof CONFIG_CONVOCATORIA.margeDiesFactura === "number") ? CONFIG_CONVOCATORIA.margeDiesFactura : 30;
+  const margeCompInici = (typeof CONFIG_CONVOCATORIA.margeDiesCompeticioInici === "number")
+    ? CONFIG_CONVOCATORIA.margeDiesCompeticioInici
+    : ((typeof CONFIG_CONVOCATORIA.margeDiesCompeticio === "number") ? CONFIG_CONVOCATORIA.margeDiesCompeticio : 3);
+  const margeCompFinal = (typeof CONFIG_CONVOCATORIA.margeDiesCompeticioFinal === "number")
+    ? CONFIG_CONVOCATORIA.margeDiesCompeticioFinal
+    : ((typeof CONFIG_CONVOCATORIA.margeDiesCompeticio === "number") ? CONFIG_CONVOCATORIA.margeDiesCompeticio : 3);
+  const margeFacInici = (typeof CONFIG_CONVOCATORIA.margeDiesFacturaInici === "number")
+    ? CONFIG_CONVOCATORIA.margeDiesFacturaInici
+    : ((typeof CONFIG_CONVOCATORIA.margeDiesFactura === "number") ? CONFIG_CONVOCATORIA.margeDiesFactura : 30);
+  const margeFacFinal = (typeof CONFIG_CONVOCATORIA.margeDiesFacturaFinal === "number")
+    ? CONFIG_CONVOCATORIA.margeDiesFacturaFinal
+    : ((typeof CONFIG_CONVOCATORIA.margeDiesFactura === "number") ? CONFIG_CONVOCATORIA.margeDiesFactura : 30);
 
   return {
-    compMin: sumarDiesISO(p.inici, -margeDies),
-    compMax: sumarDiesISO(p.fi, margeDies),
-    facMin: sumarDiesISO(p.inici, -margeDiesFac),
-    facMax: sumarDiesISO(p.fi, margeDiesFac)
+    compMin: sumarDiesISO(p.inici, -margeCompInici),
+    compMax: sumarDiesISO(p.fi, margeCompFinal),
+    facMin: sumarDiesISO(p.inici, -margeFacInici),
+    facMax: sumarDiesISO(p.fi, margeFacFinal),
+    margeCompInici,
+    margeCompFinal,
+    margeFacInici,
+    margeFacFinal
   };
 }
 
@@ -1322,7 +1385,7 @@ function canviarTipusLliga() {
 function afegirFilaDespesa(dadesInicials) {
   const illa = document.getElementById("illaOrigen").value;
   const destins = obtenirDestinsPerIlla(illa);
-  filesDespeses.push(Object.assign({
+  const base = Object.assign({
     onEs: "FORA DE CASA",
     jornada: "",
     dataAnada: "",
@@ -1334,8 +1397,11 @@ function afegirFilaDespesa(dadesInicials) {
     costRealViatge: 0,
     costRealAllotj: 0,
     paxActa: 0,
-    numFactura: ""
-  }, dadesInicials || {}));
+    numFactures: []
+  }, dadesInicials || {});
+  base.numFactures = obtenirFacturesFila(base);
+  delete base.numFactura;
+  filesDespeses.push(base);
   renderitzarTaulaDespeses();
   recalcularTot();
 }
@@ -1351,6 +1417,34 @@ function eliminarFilaDespesa(idx) {
 }
 
 /**
+ * Vincula una factura adicional al desplazamiento indicado (sin duplicados).
+ */
+function afegirFacturaADespesa(idx, numFactura) {
+  const val = (numFactura || "").trim();
+  if (!val) return;
+  const actuals = obtenirFacturesFila(filesDespeses[idx]);
+  if (!actuals.includes(val)) {
+    actuals.push(val);
+  }
+  filesDespeses[idx].numFactures = actuals;
+  delete filesDespeses[idx].numFactura;
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
+ * Quita una factura vinculada del desplazamiento indicado.
+ */
+function treureFacturaDeDespesa(idx, facIdx) {
+  const actuals = obtenirFacturesFila(filesDespeses[idx]);
+  actuals.splice(facIdx, 1);
+  filesDespeses[idx].numFactures = actuals;
+  delete filesDespeses[idx].numFactura;
+  renderitzarTaulaDespeses();
+  recalcularTot();
+}
+
+/**
  * Actualiza un campo concreto de una fila de desplazamientos y dispara el recálculo.
  * @param {number} idx Índice de la fila
  * @param {string} camp Nombre del campo modificado
@@ -1360,7 +1454,7 @@ function actualitzarFilaDespesa(idx, camp, valor) {
   if ((camp === "dataAnada" || camp === "dataTornada") && valor) {
     const rangs = obtenirRangsDatesPeriode();
     if (valor < rangs.compMin || valor > rangs.compMax) {
-      alert(`La data de competició ha d'estar compresa entre el ${fmtDataCurt(rangs.compMin)} i el ${fmtDataCurt(rangs.compMax)} (període seleccionat ± ${CONFIG_CONVOCATORIA.margeDiesCompeticio} dies de marge).`);
+      alert(`La data de competició ha d'estar compresa entre el ${fmtDataCurt(rangs.compMin)} (-${rangs.margeCompInici} dies) i el ${fmtDataCurt(rangs.compMax)} (+${rangs.margeCompFinal} dies).`);
       renderitzarTaulaDespeses();
       recalcularTot();
       return;
@@ -1374,27 +1468,44 @@ function actualitzarFilaDespesa(idx, camp, valor) {
 }
 
 /**
- * Construye las opciones HTML del desplegable de facturas para vincular cada
- * desplazamiento con las facturas dadas de alta en la Sección 3.
- * @param {string} facturaSeleccionada Número de factura actualmente asignado
- * @returns {string} HTML de las etiquetas <option>
+ * Construye el selector múltiple de facturas para vincular una o varias facturas
+ * de la Sección 3 a cada desplazamiento.
  */
-function construirOpcionsFactures(facturaSeleccionada) {
+function construirControlFacturesFila(idx, facturesSeleccionades, disabled) {
   const disponibles = filesFactures
     .map(f => (f.numFactura || "").trim())
     .filter(num => num.length > 0);
 
-  let html = `<option value="">-- Sense factura --</option>`;
-  disponibles.forEach(num => {
-    const sel = (num === facturaSeleccionada) ? "selected" : "";
-    html += `<option value="${num.replace(/"/g, "&quot;")}" ${sel}>${num}</option>`;
+  const llistaText = facturesSeleccionades.length > 0 ? facturesSeleccionades.join(", ") : "—";
+
+  if (disabled) {
+    return `<span style="color:#666; font-size:11.5px;">No escau</span><span class="print-text">—</span>`;
+  }
+
+  const pendents = disponibles.filter(num => !facturesSeleccionades.includes(num));
+  const placeholderOpt = facturesSeleccionades.length === 0
+    ? "-- Tria factura (mín. 1) --"
+    : (pendents.length > 0 ? "+ Afegir altra factura..." : "-- Totes vinculades --");
+
+  let opcionsHtml = `<option value="">${placeholderOpt}</option>`;
+  pendents.forEach(num => {
+    opcionsHtml += `<option value="${num.replace(/"/g, "&quot;")}">${num}</option>`;
   });
 
-  // Si la fila tenía un número de factura guardado que aún no está en la tabla inferior, conservarlo visible
-  if (facturaSeleccionada && !disponibles.includes(facturaSeleccionada)) {
-    html += `<option value="${facturaSeleccionada.replace(/"/g, "&quot;")}" selected>${facturaSeleccionada} (no llistada)</option>`;
-  }
-  return html;
+  const tagsHtml = facturesSeleccionades.map((num, fIdx) => {
+    const noLlistada = !disponibles.includes(num) ? " (no llistada)" : "";
+    return `<span class="factura-tag">${num}${noLlistada}<button type="button" class="no-print" onclick="treureFacturaDeDespesa(${idx}, ${fIdx})" title="Treure factura">×</button></span>`;
+  }).join("");
+
+  return `
+    <div class="factures-multi-box no-print">
+      ${tagsHtml ? `<div class="factures-tags">${tagsHtml}</div>` : ""}
+      <select style="min-width:125px;" ${pendents.length === 0 && disponibles.length > 0 ? "disabled" : ""} onchange="afegirFacturaADespesa(${idx}, this.value)">
+        ${opcionsHtml}
+      </select>
+    </div>
+    <span class="print-text">${llistaText}</span>
+  `;
 }
 
 /**
@@ -1412,6 +1523,10 @@ function renderitzarTaulaDespeses() {
   tbody.innerHTML = "";
 
   filesDespeses.forEach((f, idx) => {
+    // Normalizar estructura de facturas de la fila
+    f.numFactures = obtenirFacturesFila(f);
+    delete f.numFactura;
+
     // En Campeonatos de Europa nunca se permiten partidos "A CASA"
     if (esEuropa && f.onEs === "A CASA") {
       f.onEs = "FORA DE CASA";
@@ -1483,13 +1598,9 @@ function renderitzarTaulaDespeses() {
       }
     }
 
-    // Desplegable de factura vinculado a la tabla de facturas (Sección 3)
+    // Selector múltiple de facturas vinculado a la tabla de facturas (Sección 3)
     const senseBitllet = esCasa || f.desti === "MATEIXA ILLA" || f.desti === "UNA ALTRA ILLA (BALEARS)";
-    const htmlFacturaSelect = `
-      <select style="min-width:115px;" ${senseBitllet ? "disabled" : ""} onchange="actualitzarFilaDespesa(${idx}, 'numFactura', this.value)">
-        ${construirOpcionsFactures(f.numFactura)}
-      </select>
-    `;
+    const htmlFacturaSelect = construirControlFacturesFila(idx, f.numFactures, senseBitllet);
 
     tr.innerHTML = `
       <td>${idx + 1}</td>
@@ -1599,7 +1710,13 @@ function afegirFilaFactura(dades) {
  * @param {number} idx Índice en filesFactures
  */
 function eliminarFilaFactura(idx) {
+  const numEliminada = (filesFactures[idx] && filesFactures[idx].numFactura || "").trim();
   filesFactures.splice(idx, 1);
+  if (numEliminada) {
+    filesDespeses.forEach(f => {
+      f.numFactures = obtenirFacturesFila(f).filter(n => n !== numEliminada);
+    });
+  }
   renderitzarTaulaFactures();
   renderitzarTaulaDespeses();
   recalcularTot();
@@ -1616,15 +1733,22 @@ function actualitzarFactura(idx, camp, valor) {
   if ((camp === "dataFactura" || camp === "dataPagament") && valor) {
     const rangs = obtenirRangsDatesPeriode();
     if (valor < rangs.facMin || valor > rangs.facMax) {
-      alert(`La data de la factura/pagament ha d'estar compresa entre el ${fmtDataCurt(rangs.facMin)} i el ${fmtDataCurt(rangs.facMax)} (període seleccionat ± ${CONFIG_CONVOCATORIA.margeDiesFactura ?? 30} dies de marge).`);
+      alert(`La data de la factura/pagament ha d'estar compresa entre el ${fmtDataCurt(rangs.facMin)} (-${rangs.margeFacInici} dies) i el ${fmtDataCurt(rangs.facMax)} (+${rangs.margeFacFinal} dies).`);
       renderitzarTaulaFactures();
       return;
     }
   }
+  const numAnterior = (filesFactures[idx].numFactura || "").trim();
   filesFactures[idx][camp] = valor;
   if (camp === "importEur") {
     recalcularTotalFactures();
   } else if (camp === "numFactura") {
+    const numNou = (valor || "").trim();
+    if (numAnterior && numNou && numAnterior !== numNou) {
+      filesDespeses.forEach(f => {
+        f.numFactures = obtenirFacturesFila(f).map(n => n === numAnterior ? numNou : n);
+      });
+    }
     renderitzarTaulaDespeses();
     recalcularTot();
   }
@@ -1682,7 +1806,11 @@ function exportarEsborranyJSON() {
     tipusLliga: document.getElementById("tipusLliga").value,
     periodeJustificacio: document.getElementById("periodeJustificacio").value,
     checkPagades: document.getElementById("checkPagades").checked,
-    filesDespeses,
+    filesDespeses: filesDespeses.map(f => {
+      const copia = Object.assign({}, f, { numFactures: obtenirFacturesFila(f) });
+      delete copia.numFactura;
+      return copia;
+    }),
     filesFactures
   };
   const blob = new Blob([JSON.stringify(estat, null, 2)], { type: "application/json" });
@@ -1713,7 +1841,11 @@ function importarEsborranyJSON(ev) {
       document.getElementById("periodeJustificacio").value = data.periodeJustificacio || "P1";
       document.getElementById("checkPagades").checked = !!data.checkPagades;
       filesFactures = data.filesFactures || [];
-      filesDespeses = data.filesDespeses || [];
+      filesDespeses = (data.filesDespeses || []).map(f => {
+        const copia = Object.assign({}, f, { numFactures: obtenirFacturesFila(f) });
+        delete copia.numFactura;
+        return copia;
+      });
       renderitzarTaulaFactures();
       renderitzarTaulaDespeses();
       recalcularTot();
@@ -1731,11 +1863,12 @@ function importarEsborranyJSON(ev) {
 function exportarCSV() {
   const regles = obtenirReglesEquip();
   const illa = document.getElementById("illaOrigen").value;
-  const capcalera = ["Num", "OnEs", "Jornada", "DataAnada", "DataTornada", "Contrari", "Desti", "PAX_Acta", "PAX_Acceptat", "Nits", "Desplacaments", "Transport", "Manutencio", "Entrenaments", "Subtotal", "Factura"];
+  const capcalera = ["Num", "OnEs", "Jornada", "DataAnada", "DataTornada", "Contrari", "Desti", "PAX_Acta", "PAX_Acceptat", "Nits", "Desplacaments", "Transport", "Manutencio", "Entrenaments", "Subtotal", "Factures"];
   const linies = [capcalera.join(";")];
 
   filesDespeses.forEach((f, idx) => {
     const r = calcularFila(f, regles, illa);
+    const facsText = obtenirFacturesFila(f).join(", ");
     linies.push([
       idx + 1, f.onEs, f.jornada, f.dataAnada, f.dataTornada,
       `"${(f.contrari || "").replace(/"/g, '""')}"`,
@@ -1747,20 +1880,16 @@ function exportarCSV() {
       r.importManut.toFixed(2).replace(".", ","),
       r.importEntr.toFixed(2).replace(".", ","),
       r.subtotal.toFixed(2).replace(".", ","),
-      `"${f.numFactura || ""}"`
+      `"${facsText.replace(/"/g, '""')}"`
     ].join(";"));
   });
 
-  const blob = new Blob(["﻿" + linies.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob(["\uFEFF" + linies.join("\\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `justificacio_trasllats_${CONFIG_CONVOCATORIA.temporada.replace("/", "-")}.csv`;
   a.click();
 }
-
-/**
- * Valida los campos obligatorios mínimos y lanza la vista de impresión/PDF del navegador.
- */
 
 /**
  * Prepara el DOM antes de imprimir / generar PDF:
@@ -1769,8 +1898,9 @@ function exportarCSV() {
  */
 function prepararVistaImpressio() {
   document.querySelectorAll("input[type='text'], input[type='number'], input[type='date'], select").forEach(el => {
-    // No procesar elementos dentro de pestañas ocultas en modo admin
+    // No procesar elementos dentro de pestañas ocultas en modo admin ni dentro de contenedores .no-print
     if (el.closest(".tab-panel") && !el.closest(".tab-panel").classList.contains("active")) return;
+    if (el.closest(".no-print")) return;
 
     let textVal = "";
     if (el.tagName === "SELECT") {
@@ -1797,9 +1927,20 @@ function prepararVistaImpressio() {
 // Ejecutar también si el usuario pulsa Ctrl+P directamente desde el navegador
 window.addEventListener("beforeprint", prepararVistaImpressio);
 
+/**
+ * Valida los campos obligatorios mínimos y lanza la vista de impresión/PDF del navegador.
+ */
 function generarPDFOficial() {
   if (!document.getElementById("nomClub").value.trim()) {
     alert("Introdueix el nom del club esportiu abans de generar el PDF.");
+    return;
+  }
+  const faltaFactura = filesDespeses.some(f => {
+    const senseBitllet = (f.onEs === "A CASA" || f.desti === "MATEIXA ILLA" || f.desti === "UNA ALTRA ILLA (BALEARS)");
+    return !senseBitllet && obtenirFacturesFila(f).length === 0;
+  });
+  if (faltaFactura) {
+    alert("Cada desplaçament fora de les Illes Balears ha de tenir vinculada com a mínim una factura.");
     return;
   }
   if (!document.getElementById("checkPagades").checked) {
